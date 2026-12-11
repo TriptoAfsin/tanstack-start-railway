@@ -10,7 +10,7 @@
 <h1 align="center">TanStack Start on Railway</h1>
 
 <p align="center">
-  <a href="https://railway.com/new/template/Wus66b?utm_medium=integration&utm_source=button&utm_campaign=tanstack-start-railway"><img src="https://railway.com/button.svg" alt="Deploy on Railway" height="32"></a>
+  <a href="https://railway.com/new/template/OjAGbD?utm_medium=integration&utm_source=button&utm_campaign=tanstack-start-railway"><img src="https://railway.com/button.svg" alt="Deploy on Railway" height="32"></a>
 </p>
 
 <p align="center">
@@ -39,7 +39,7 @@ deals) with loading skeletons, empty states and error states on every screen.
 
 ## Deploy on Railway
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/Wus66b?utm_medium=integration&utm_source=button&utm_campaign=tanstack-start-railway)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/OjAGbD?utm_medium=integration&utm_source=button&utm_campaign=tanstack-start-railway)
 
 The template creates two services: **Postgres** and **web**. It sets:
 
