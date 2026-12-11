@@ -1,0 +1,40 @@
+/* ─── Brand tokens ────────────────────────────────────────────────────────
+   The single source of truth (see DESIGN.md). To rebrand, change --primary (and its -foreground), the three
+   fonts and --radius. Names follow shadcn, so `npx shadcn add <component>` picks them up. */
+:root {
+  --background: oklch(97.6% 0.011 88);
+  --card: oklch(99.6% 0.004 88);
+  --foreground: oklch(21% 0.025 170);
+  --backdrop: oklch(0% 0 0 / 0.4);
+  --muted: oklch(92.5% 0.012 110);
+  --muted-foreground: oklch(44% 0.02 170);
+  --border: oklch(89% 0.012 120);
+  --input: oklch(89% 0.012 120);
+  --primary: oklch(50% 0.13 160);
+  --primary-foreground: oklch(99% 0.005 160);
+  --ring: oklch(50% 0.13 160);
+  --destructive: oklch(50% 0.17 27);
+
+  --font-heading: 'Schibsted Grotesk', system-ui, sans-serif;
+  --font-sans: 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, monospace;
+  --radius: 14px;
+
+  color-scheme: light;
+}
+
+.dark {
+  --background: oklch(13% 0.01 170);
+  --card: oklch(17% 0.012 170);
+  --foreground: oklch(94% 0.012 120);
+  --muted: oklch(24% 0.012 170);
+  --muted-foreground: oklch(72% 0.015 140);
+  --border: oklch(27% 0.012 170);
+  --input: oklch(27% 0.012 170);
+  --primary: oklch(72% 0.13 160);
+  --primary-foreground: oklch(16% 0.02 170);
+  --ring: oklch(76% 0.13 160);
+  --destructive: oklch(72% 0.14 27);
+
+  color-scheme: dark;
+}

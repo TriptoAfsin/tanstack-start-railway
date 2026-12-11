@@ -10,3 +10,5 @@ dist/
 !.env.example
 *.log
 .DS_Store
+.tanstack/
+.railway/.cache/

@@ -1,0 +1,92 @@
+/* Hallmark · genre modern-minimal · theme custom (Console layout, Organiser style; see DESIGN.md) · scope app · signature: the pipeline-by-stage card */
+/* critique: one green signal on warm paper; dark mode is the same tokens retuned, not a second palette */
+@import 'tailwindcss' source('../');
+@import './tokens.css';
+
+/* Theme is class-based: <html class="dark">. ThemeScript sets it before first paint. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Exposes the tokens as Tailwind utilities: bg-card, text-muted-foreground, font-heading, rounded-lg … */
+@theme inline {
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
+  --font-mono: var(--font-mono);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-sm: calc(var(--radius) - 8px);
+}
+
+html {
+  overflow-x: clip;
+}
+body {
+  overflow-x: clip;
+}
+
+@layer base {
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-size: 16px;
+  }
+  * {
+    @apply border-border;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+}
+
+/* Skeleton: an opacity pulse on muted blocks. Still under reduced motion. */
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+.skeleton {
+  background: var(--muted);
+  border-radius: calc(var(--radius) - 8px);
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+/* Dialogs open with a small rise; reduced motion opens them in place. */
+dialog[open] {
+  animation: dialog-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+dialog::backdrop {
+  background: var(--backdrop);
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
