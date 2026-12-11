@@ -6,6 +6,7 @@
     "url": "https://github.com/TriptoAfsin/tanstack-start-railway"
   },
   "license": "MIT",
+  "version": "0.1.0",
   "private": true,
   "sideEffects": false,
   "type": "module",

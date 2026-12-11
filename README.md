@@ -1,4 +1,23 @@
-# TanStack Start on Railway
+<p align="center">
+  <a href="https://tanstack.com/start/latest">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/brand/tanstack-emblem-white.svg">
+      <img src="assets/brand/tanstack-emblem-black.svg" alt="TanStack Start" height="88">
+    </picture>
+  </a>
+</p>
+
+<h1 align="center">TanStack Start on Railway</h1>
+
+<p align="center">
+  <a href="#deploy-on-railway"><img src="https://railway.com/button.svg" alt="Deploy on Railway" height="32"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/TriptoAfsin/tanstack-start-railway/releases/latest"><img src="https://img.shields.io/github/v/release/TriptoAfsin/tanstack-start-railway?label=release" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/TriptoAfsin/tanstack-start-railway" alt="MIT licence"></a>
+  <a href="https://tanstack.com/start/latest"><img src="https://img.shields.io/badge/built%20with-TanStack%20Start-111" alt="Built with TanStack Start"></a>
+</p>
 
 A production-ready TanStack Start app for Railway: Postgres with Drizzle, email and password sign-in with Better
 Auth, a first-admin setup page, migrations that run before each deploy, a health check, and light and dark themes
@@ -6,8 +25,6 @@ you rebrand from one tokens file. The worked example is **Ledger**, a small CRM 
 deals) with loading skeletons, empty states and error states on every screen.
 
 ![Ledger CRM](public/og.png)
-
-> The "Deploy on Railway" button goes here once the template is published in the Railway marketplace.
 
 ## What's inside
 
@@ -126,6 +143,16 @@ delete it from the app.
 | Sign-in loops back to `/sign-in` | `BETTER_AUTH_URL` must be the exact public URL, `https://` included |
 | `/setup` redirects to sign-in | An admin already exists. Ask them to add you in Settings → Team |
 
+## Releases
+
+Versions follow [Semantic Versioning](https://semver.org) and are listed under
+[Releases](https://github.com/TriptoAfsin/tanstack-start-railway/releases) and in [`CHANGELOG.md`](CHANGELOG.md).
+Commits to `main` use [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `docs:` ...).
+Release Please keeps a release PR open with the next version and changelog; merging it tags `vX.Y.Z` and publishes
+the release. To update a deployed copy, pull the release you want into your fork and push: Railway redeploys and
+the pre-deploy step applies any new migrations.
+
 ## License
 
-MIT. Not affiliated with or endorsed by TanStack or Railway.
+MIT. Community template: not affiliated with or endorsed by TanStack or Railway. The TanStack logo belongs to
+TanStack and is used only to show what this is built with.
