@@ -15,6 +15,7 @@ export const Route = createFileRoute('/sign-in')({
     if (viewer.user) throw redirect({ to: '/dashboard' })
     if (viewer.needsSetup) throw redirect({ to: '/setup' })
   },
+  loader: async ({ context }) => ({ adminFromEnv: (await context.queryClient.fetchQuery(viewerQuery())).adminFromEnv }),
   head: () => ({ meta: [{ title: 'Sign in' }] }),
   component: SignIn,
 })
@@ -23,6 +24,7 @@ function SignIn() {
   const router = useRouter()
   const queryClient = useQueryClient()
   const { redirect: next } = Route.useSearch()
+  const { adminFromEnv } = Route.useLoaderData()
   const [error, setError] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
 
@@ -60,6 +62,13 @@ function SignIn() {
           {pending ? 'Signing in…' : 'Sign in'}
         </Button>
       </form>
+      {adminFromEnv && (
+        <p className="mt-6 border-t border-border pt-4 text-sm text-muted-foreground">
+          First time here? Sign in with the <code className="font-mono text-foreground">ADMIN_EMAIL</code> you set when
+          deploying. The password is the <code className="font-mono text-foreground">ADMIN_PASSWORD</code> variable
+          on the web service in Railway.
+        </p>
+      )}
     </AuthCard>
   )
 }

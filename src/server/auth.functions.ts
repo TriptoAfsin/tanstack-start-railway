@@ -4,6 +4,7 @@ import { count, sql } from 'drizzle-orm'
 import { z } from 'zod'
 import { getAuth } from './auth.server'
 import { getDb, schema } from './db.server'
+import { adminFromEnv, ensureAdminFromEnv } from './bootstrap.server'
 import { requireAdmin } from './middleware'
 import { getSessionUser } from './session.server'
 
@@ -15,11 +16,16 @@ async function userCount() {
 /** Who is signed in, and whether the app still needs its first admin. Used by route guards. */
 export const getViewer = createServerFn({ method: 'GET' }).handler(async () => {
   const user = await getSessionUser()
-  if (user) return { user, needsSetup: false }
-  return { user: null, needsSetup: (await userCount()) === 0 }
+  if (user) return { user, needsSetup: false, adminFromEnv: false }
+  await ensureAdminFromEnv()
+  // adminFromEnv only says the variables exist, so the sign-in page can point to them. It never exposes the email.
+  return { user: null, needsSetup: (await userCount()) === 0, adminFromEnv: adminFromEnv() !== null }
 })
 
-export const needsSetup = createServerFn({ method: 'GET' }).handler(async () => (await userCount()) === 0)
+export const needsSetup = createServerFn({ method: 'GET' }).handler(async () => {
+  await ensureAdminFromEnv()
+  return (await userCount()) === 0
+})
 
 const newUserSchema = z.object({
   name: z.string().trim().min(1, 'Add a name').max(120),

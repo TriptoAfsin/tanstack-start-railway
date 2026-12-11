@@ -10,7 +10,7 @@
 <h1 align="center">TanStack Start on Railway</h1>
 
 <p align="center">
-  <a href="#deploy-on-railway"><img src="https://railway.com/button.svg" alt="Deploy on Railway" height="32"></a>
+  <a href="https://railway.com/new/template/Wus66b?utm_medium=integration&utm_source=button&utm_campaign=tanstack-start-railway"><img src="https://railway.com/button.svg" alt="Deploy on Railway" height="32"></a>
 </p>
 
 <p align="center">
@@ -39,6 +39,8 @@ deals) with loading skeletons, empty states and error states on every screen.
 
 ## Deploy on Railway
 
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/Wus66b?utm_medium=integration&utm_source=button&utm_campaign=tanstack-start-railway)
+
 The template creates two services: **Postgres** and **web**. It sets:
 
 | Variable | Value |
@@ -46,29 +48,57 @@ The template creates two services: **Postgres** and **web**. It sets:
 | `DATABASE_URL` | `${{Postgres.DATABASE_URL}}` (private network) |
 | `BETTER_AUTH_SECRET` | `${{secret(32)}}`, generated once |
 | `BETTER_AUTH_URL` | `https://${{RAILWAY_PUBLIC_DOMAIN}}` |
-| `SEED_SAMPLE_DATA` | `true`: four companies, six contacts and their deals on an empty database |
+| `ADMIN_EMAIL` | Asked for when you deploy: the first admin's email |
+| `ADMIN_PASSWORD` | `${{secret(24)}}`, generated once |
 
 Each deploy runs `node scripts/migrate.mjs` first. It waits for Postgres, applies the migrations and, on an empty
 database, adds the sample data. If it fails, the deploy stops and the running version keeps serving. A deploy only
 gets traffic once `/api/health` answers 200, which needs a working database connection.
 
-After the first deploy, open the app. With no users yet it sends you to `/setup`: create the first admin there.
-That page then closes for good, and sign-up stays off. Admins add people from **Settings → Team**.
+### Your first sign-in
+
+1. Deploy, and enter your email as `ADMIN_EMAIL` when Railway asks.
+2. When the deploy is green, open **web → Variables** in Railway and copy `ADMIN_PASSWORD`.
+3. Open the app's URL and sign in with that email and password. The admin is created on the first start, so
+   nobody else can claim the app before you open it.
+4. Add your team from **Settings → Team**. Sign-up stays off; only admins add people.
+
+Change the password whenever you like; the variable is only used to create the admin. Lost it? Set
+`ADMIN_RESET_PASSWORD=true` on **web**, put a new `ADMIN_PASSWORD`, redeploy, sign in, then delete
+`ADMIN_RESET_PASSWORD`.
+
+Without `ADMIN_EMAIL` and `ADMIN_PASSWORD`, the app opens `/setup` on the first visit and the first person there
+becomes the admin. That page closes for good once an admin exists.
+
+| Optional variable | Does |
+|---|---|
+| `ADMIN_NAME` | The admin's display name (default: the part of the email before `@`) |
+| `SEED_SAMPLE_DATA` | Unset or `true`: four companies, six contacts and their deals on an empty database. `false`: start blank |
+| `ADMIN_RESET_PASSWORD` | `true`: set `ADMIN_EMAIL`'s password to `ADMIN_PASSWORD` on the next start |
+
+### Make the code yours
+
+The service builds from this repo. To change the code, open **web → Settings → Source** in Railway and choose
+**Eject**: Railway copies the repo to your GitHub account and deploys from your copy on every push.
 
 ## Run it locally
 
-You need Node 24, pnpm and a Postgres database.
+You need Node 24, pnpm and Docker (or any Postgres: set `DATABASE_URL` in `.env`).
 
 ```sh
+git clone https://github.com/TriptoAfsin/tanstack-start-railway.git my-app
+cd my-app
 pnpm install
-cp .env.example .env          # then set BETTER_AUTH_SECRET: openssl rand -base64 32
-pnpm db:up                    # Postgres 17 in Docker on :5432 (or point DATABASE_URL at any Postgres)
-pnpm db:migrate               # migrations + sample data
+pnpm bootstrap                # .env with a new secret, Postgres in Docker, migrations, sample data
 pnpm dev                      # http://localhost:3000
 ```
 
+The first page asks you to create the admin. To skip that, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` before
+`pnpm dev`. `pnpm bootstrap` is safe to run again: it keeps an existing `.env`.
+
 | Script | Does |
 |---|---|
+| `pnpm bootstrap` | First-time setup: `.env`, Postgres, migrations and sample data |
 | `pnpm dev` | Dev server with hot reload |
 | `pnpm build` / `pnpm start` | Production build in `.output/`, then serve it |
 | `pnpm typecheck` | `tsc --noEmit` |
@@ -142,6 +172,9 @@ delete it from the app.
 | Health check fails | `/api/health` returns 503 when the database can't be reached |
 | Sign-in loops back to `/sign-in` | `BETTER_AUTH_URL` must be the exact public URL, `https://` included |
 | `/setup` redirects to sign-in | An admin already exists. Ask them to add you in Settings → Team |
+| The admin wasn't created | The **web** logs show `[admin]` lines. `ADMIN_PASSWORD` needs 12 characters or more |
+| Locked out of the admin | `ADMIN_RESET_PASSWORD=true` plus a new `ADMIN_PASSWORD`, redeploy, then remove the flag |
+| `pnpm bootstrap` says Docker isn't running | Start Docker Desktop, or set `DATABASE_URL` in `.env` to any Postgres |
 
 ## Releases
 

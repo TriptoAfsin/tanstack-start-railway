@@ -20,7 +20,11 @@ export default defineRailway(() => {
       BETTER_AUTH_SECRET: preserve(),
       // https://${{RAILWAY_PUBLIC_DOMAIN}} in the template.
       BETTER_AUTH_URL: preserve(),
-      SEED_SAMPLE_DATA: 'true',
+      // Asked for when deploying the template; the first admin is created from these on first start.
+      ADMIN_EMAIL: preserve(),
+      // ${{secret(24)}} in the template: shown in the web service's Variables tab.
+      ADMIN_PASSWORD: preserve(),
+      // Unset means true: sample data on an empty database. Set to false to start blank.
     },
   })
 
