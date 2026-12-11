@@ -10,7 +10,8 @@ rebrand from one tokens file.
 
 - TanStack Start (React, Vite, Nitro) on Node 24
 - Postgres + Drizzle ORM, migrations in `drizzle/`, applied by a pre-deploy step
-- Better Auth (email and password), `/setup` creates the first admin, then closes
+- Better Auth (email and password) with its Drizzle adapter, so auth tables share the app's schema and migrations;
+  `/setup` creates the first admin, then closes
 - A small CRM as the worked example: a dashboard plus contacts, companies and deals (list, create, edit, delete),
   each with loading skeletons, empty and error states
 - `/api/health` for Railway's health check
