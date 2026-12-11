@@ -26,6 +26,19 @@ deals) with loading skeletons, empty states and error states on every screen.
 
 ![Ledger CRM](public/og.png)
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/dashboard-dark.png" alt="Dashboard, dark mode" width="100%" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/contacts-light.png" alt="Contacts table, light mode" width="49%" />
+  <img src="docs/screenshots/sign-in.png" alt="Sign-in: the page says where the admin email and password come from" width="49%" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/phone-contacts-dark.png" alt="Contacts on a phone, with the bottom tab bar" width="30%" />
+</p>
+
 ## What's inside
 
 | Part | Choice |
